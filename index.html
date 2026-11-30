@@ -1,0 +1,1180 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Antes de que termine el viaje</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Georgia, "Times New Roman", serif;
+            background: #f8f6ef;
+            color: #405b50;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        /* ENCABEZADO */
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 8%;
+            background: #f8f6ef;
+            border-bottom: 1px solid #e5e6dc;
+        }
+
+        .logo {
+            color: #405b50;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        nav a {
+            color: #64786c;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #91a99a;
+        }
+
+        .boton-nav {
+            background: #537c69;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 30px;
+        }
+
+        .boton-nav:hover {
+            background: #3e6252;
+            color: white;
+        }
+
+        /* BOTONES */
+
+        .boton-principal {
+            display: inline-block;
+            background: #537c69;
+            color: white;
+            padding: 16px 30px;
+            border-radius: 30px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .boton-principal:hover {
+            background: #3e6252;
+            transform: translateY(-3px);
+        }
+
+        /* PRESENTACIÓN PRINCIPAL */
+
+        .bienvenida {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 60px;
+            padding: 85px 10%;
+        }
+
+        .texto-bienvenida {
+            max-width: 570px;
+        }
+
+        .etiqueta {
+            display: inline-block;
+            color: #8da18c;
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .texto-bienvenida h1 {
+            font-size: clamp(38px, 5vw, 65px);
+            font-weight: normal;
+            line-height: 1.15;
+            margin-bottom: 25px;
+        }
+
+        .texto-bienvenida h1 span {
+            color: #91a99a;
+            font-style: italic;
+        }
+
+        .texto-bienvenida p {
+            color: #718276;
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            line-height: 1.9;
+            margin-bottom: 25px;
+        }
+
+        .nota {
+            margin-top: 20px;
+            font-size: 12px !important;
+            color: #a0a99d !important;
+        }
+
+        /* IMAGEN PRINCIPAL */
+
+        .imagen-principal {
+            position: relative;
+        }
+
+        .imagen-principal img {
+            display: block;
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            border-radius: 180px 180px 20px 20px;
+            box-shadow: 15px 15px 0 #e2e8dc;
+        }
+
+        .nota-imagen {
+            position: absolute;
+            bottom: 25px;
+            left: -25px;
+            background: #fffdf6;
+            padding: 18px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px #00000010;
+            font-size: 14px;
+        }
+
+        /* SECCIONES */
+
+        section {
+            scroll-margin-top: 30px;
+        }
+
+        .seccion {
+            padding: 85px 10%;
+        }
+
+        .titulo-seccion {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 50px;
+        }
+
+        .titulo-seccion h2 {
+            font-size: clamp(30px, 4vw, 43px);
+            font-weight: normal;
+            line-height: 1.25;
+            margin-bottom: 20px;
+        }
+
+        .titulo-seccion p {
+            font-family: Arial, sans-serif;
+            color: #718276;
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        /* QUÉ ES LA PÁGINA */
+
+        .sobre {
+            background: #edf0e7;
+        }
+
+        .sobre-contenido {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 55px;
+        }
+
+        .sobre-texto h3 {
+            font-size: 28px;
+            font-weight: normal;
+            margin-bottom: 20px;
+        }
+
+        .sobre-texto p {
+            font-family: Arial, sans-serif;
+            color: #718276;
+            font-size: 15px;
+            line-height: 1.9;
+            margin-bottom: 18px;
+        }
+
+        .sobre-imagen {
+            background: #fffdf7;
+            padding: 15px;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px #405b5010;
+        }
+
+        .sobre-imagen img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        /* FUNCIONAMIENTO */
+
+        .funcionamiento {
+            background: #f8f6ef;
+        }
+
+        .pasos {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .paso {
+            padding: 30px;
+            background: #fffdf7;
+            border: 1px solid #e8e9df;
+            border-radius: 15px;
+        }
+
+        .paso-numero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #e7ede3;
+            color: #537c69;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .paso h3 {
+            font-size: 21px;
+            font-weight: normal;
+            margin-bottom: 15px;
+        }
+
+        .paso p {
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            color: #788679;
+            line-height: 1.8;
+        }
+
+        /* ACTIVIDADES */
+
+        .actividades {
+            background: #edf0e7;
+        }
+
+        .tarjetas {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .tarjeta {
+            background: #fffdf7;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 30px #405b5015;
+        }
+
+        .tarjeta img {
+            display: block;
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            background: #e2e8dc;
+        }
+
+        .contenido-tarjeta {
+            padding: 25px;
+        }
+
+        .numero {
+            font-size: 12px;
+            color: #a3b39e;
+            letter-spacing: 2px;
+        }
+
+        .contenido-tarjeta h3 {
+            font-size: 21px;
+            font-weight: normal;
+            margin: 12px 0;
+        }
+
+        .contenido-tarjeta p {
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            color: #788679;
+            line-height: 1.8;
+        }
+
+        /* MAPA PERSONALIZADO */
+
+        .mapa-seccion {
+            background: #f8f6ef;
+        }
+
+        .mapa-contenido {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 55px;
+        }
+
+        .mapa-texto h3 {
+            font-size: 29px;
+            font-weight: normal;
+            margin-bottom: 20px;
+        }
+
+        .mapa-texto p {
+            font-family: Arial, sans-serif;
+            color: #718276;
+            font-size: 15px;
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+
+        .lista-mapa {
+            list-style: none;
+            margin-top: 25px;
+        }
+
+        .lista-mapa li {
+            font-family: Arial, sans-serif;
+            color: #64786c;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 14px;
+        }
+
+        .lista-mapa li::before {
+            content: "✧";
+            color: #91a99a;
+            margin-right: 10px;
+        }
+
+        /* ILUSTRACIÓN DEL MAPA */
+
+        .mapa-ilustracion {
+            background: #e9eee3;
+            padding: 15px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px #405b5010;
+        }
+
+        .mapa-ilustracion svg {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+        }
+
+        /* PRIVACIDAD Y CUENTAS */
+
+        .cuentas {
+            background: #edf0e7;
+        }
+
+        .cuentas-contenido {
+            max-width: 800px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .cuentas-contenido h2 {
+            font-size: clamp(30px, 4vw, 43px);
+            font-weight: normal;
+            margin-bottom: 25px;
+        }
+
+        .cuentas-contenido p {
+            font-family: Arial, sans-serif;
+            color: #718276;
+            font-size: 15px;
+            line-height: 1.9;
+            margin-bottom: 20px;
+        }
+
+        .cuentas-nota {
+            background: #fffdf7;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .cuentas-nota h3 {
+            font-size: 20px;
+            font-weight: normal;
+            margin-bottom: 12px;
+        }
+
+        .cuentas-nota p {
+            margin-bottom: 0;
+            font-size: 14px;
+        }
+
+        /* INVITACIÓN FINAL */
+
+        .final {
+            text-align: center;
+            padding: 100px 10%;
+            background: #f8f6ef;
+        }
+
+        .final h2 {
+            font-size: clamp(30px, 4vw, 45px);
+            font-weight: normal;
+            margin: 20px 0;
+        }
+
+        .final p {
+            font-family: Arial, sans-serif;
+            color: #718276;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        /* PIE DE PÁGINA */
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #e8ece3;
+            color: #7a8b7d;
+            font-size: 13px;
+        }
+
+        /* DISEÑO PARA CELULARES */
+
+        @media (max-width: 850px) {
+
+            header {
+                flex-direction: column;
+                gap: 20px;
+                padding: 20px;
+            }
+
+            nav {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .bienvenida,
+            .sobre-contenido,
+            .mapa-contenido {
+                grid-template-columns: 1fr;
+            }
+
+            .bienvenida {
+                padding: 55px 7%;
+                gap: 40px;
+            }
+
+            .imagen-principal img {
+                height: 350px;
+            }
+
+            .nota-imagen {
+                left: 10px;
+            }
+
+            .seccion {
+                padding: 60px 7%;
+            }
+
+            .pasos,
+            .tarjetas {
+                grid-template-columns: 1fr;
+            }
+
+            .tarjeta img {
+                height: 250px;
+            }
+
+            .sobre-imagen img {
+                height: 280px;
+            }
+
+            .final {
+                padding: 70px 7%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+
+    <header>
+
+        <a href="index.html" class="logo">
+            Antes de que termine el viaje
+        </a>
+
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#sobre">Sobre el proyecto</a>
+            <a href="#actividades">Actividades</a>
+            <a href="login.html" class="boton-nav">Comenzar</a>
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- BIENVENIDA -->
+
+        <section class="bienvenida" id="inicio">
+
+            <div class="texto-bienvenida">
+
+                <span class="etiqueta">
+                    Tu historia, tus recuerdos
+                </span>
+
+                <h1>
+                    Cada viaje merece
+                    <span>ser recordado.</span>
+                </h1>
+
+                <p>
+                    Hay lugares que nos cambian, momentos que nos hacen
+                    sonreír y personas que dejan una huella especial
+                    en nuestra historia.
+                </p>
+
+                <p>
+                    Antes de que termine el viaje es un espacio personal
+                    donde puedes guardar tus recuerdos, crear tu propio
+                    mapa y volver a esos momentos que no quieres olvidar.
+                </p>
+
+                <a href="login.html"  class="boton-principal">
+                    Comenzar mi viaje →
+                </a>
+
+                <p class="nota">
+                    Un lugar para guardar lo que no quieres olvidar.
+                </p>
+
+            </div>
+
+            <div class="imagen-principal">
+
+                <img
+                    src="https://images.pexels.com/photos/1005417/pexels-photo-1005417.jpeg"
+                    alt="Paisaje de un lago rodeado de montañas"
+                    onerror="this.onerror=null; this.src='https://placehold.co/800x1000/e2e8dc/537c69?text=Tu+proximo+viaje';"
+                >
+
+                <div class="nota-imagen">
+                    ✧ Cada recuerdo cuenta
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SOBRE EL PROYECTO -->
+
+        <section class="seccion sobre" id="sobre">
+
+            <div class="titulo-seccion">
+
+                <span class="etiqueta">Un espacio para ti</span>
+
+                <h2>Un mapa de lugares, momentos y recuerdos</h2>
+
+                <p>
+                    No se trata solamente de marcar destinos.
+                    Se trata de conservar lo que cada lugar significa
+                    para ti y construir una historia que puedas volver
+                    a visitar cuando quieras.
+                </p>
+
+            </div>
+
+            <div class="sobre-contenido">
+
+                <div class="sobre-texto">
+
+                    <h3>Tu historia merece un lugar especial</h3>
+
+                    <p>
+                        A veces las fotografías quedan guardadas en el
+                        teléfono, los recuerdos se mezclan y los lugares
+                        que visitamos terminan siendo solamente nombres
+                        en una lista.
+                    </p>
+
+                    <p>
+                        Esta página busca reunir esas experiencias
+                        en un solo espacio. Puedes imaginar tu mapa
+                        como un diario visual, donde cada lugar tiene
+                        una historia y cada recuerdo representa una
+                        parte de tu camino.
+                    </p>
+
+                    <p>
+                        Desde una salida con amigos hasta un viaje
+                        que siempre quisiste hacer, cada experiencia
+                        puede convertirse en parte de tu recorrido.
+                    </p>
+
+                </div>
+
+                <div class="sobre-imagen">
+
+                    <img
+                        src="https://images.pexels.com/photos/733857/pexels-photo-733857.jpeg"
+                        alt="Cuaderno personal para escribir recuerdos"
+                        onerror="this.onerror=null; this.src='https://placehold.co/800x600/e2e8dc/537c69?text=Tu+diario+de+recuerdos';"
+                    >
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CÓMO FUNCIONA -->
+
+        <section class="seccion funcionamiento">
+
+            <div class="titulo-seccion">
+
+                <span class="etiqueta">Comienza a crear</span>
+
+                <h2>¿Cómo funciona tu espacio personal?</h2>
+
+                <p>
+                    La idea es que puedas construir tu propio mapa
+                    poco a poco, sin perder de vista los momentos
+                    que hacen especial cada experiencia.
+                </p>
+
+            </div>
+
+            <div class="pasos">
+
+                <article class="paso">
+
+                    <div class="paso-numero">01</div>
+
+                    <h3>Crea tu cuenta</h3>
+
+                    <p>
+                        Regístrate para tener tu propio espacio.
+                        Tu cuenta te permitirá entrar a tu mapa
+                        y consultar la información que hayas guardado.
+                    </p>
+
+                </article>
+
+                <article class="paso">
+
+                    <div class="paso-numero">02</div>
+
+                    <h3>Construye tu mapa</h3>
+
+                    <p>
+                        Comienza agregando lugares importantes para ti.
+                        Puedes organizar tus destinos y relacionarlos
+                        con las experiencias que hayas vivido.
+                    </p>
+
+                </article>
+
+                <article class="paso">
+
+                    <div class="paso-numero">03</div>
+
+                    <h3>Guarda tu historia</h3>
+
+                    <p>
+                        Añade fotografías, notas y recuerdos para
+                        que cada lugar tenga un significado especial.
+                        Tu mapa crecerá con cada nueva experiencia.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ACTIVIDADES -->
+
+        <section class="seccion actividades" id="actividades">
+
+            <div class="titulo-seccion">
+
+                <span class="etiqueta">Tu pequeño mundo</span>
+
+                <h2>¿Qué puedes hacer aquí?</h2>
+
+                <p>
+                    La página está pensada para que puedas organizar
+                    tus experiencias de distintas maneras y crear
+                    un espacio que se sienta verdaderamente tuyo.
+                </p>
+
+            </div>
+
+            <div class="tarjetas">
+
+                <article class="tarjeta">
+
+                    <img
+                        src="https://images.pexels.com/photos/733857/pexels-photo-733857.jpeg"
+                        alt="Cuaderno abierto para escribir recuerdos"
+                        onerror="this.onerror=null; this.src='https://placehold.co/700x500/e2e8dc/537c69?text=Tus+recuerdos';"
+                    >
+
+                    <div class="contenido-tarjeta">
+
+                        <span class="numero">01</span>
+
+                        <h3>Guardar recuerdos</h3>
+
+                        <p>
+                            Conserva tus experiencias en un mismo lugar.
+                            Escribe lo que viviste, añade fotografías
+                            y guarda los detalles que hacen especial
+                            cada momento.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <article class="tarjeta">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1524666041070-9a8768337a7e?auto=format&fit=crop&w=700&q=85"
+                        alt="Mapa para descubrir y marcar lugares"
+                        onerror="this.onerror=null; this.src='https://placehold.co/700x500/e2e8dc/537c69?text=Tu+mapa';"
+                    >
+
+                    <div class="contenido-tarjeta">
+
+                        <span class="numero">02</span>
+
+                        <h3>Crear tu propio mapa</h3>
+
+                        <p>
+                            Marca lugares que has visitado, organiza
+                            tus destinos y crea un recorrido que
+                            represente las experiencias que forman
+                            parte de tu historia.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <article class="tarjeta">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=700&q=85"
+                        alt="Diario personal con notas escritas"
+                        onerror="this.onerror=null; this.src='https://placehold.co/700x500/e2e8dc/537c69?text=Tu+diario';"
+                    >
+
+                    <div class="contenido-tarjeta">
+
+                        <span class="numero">03</span>
+
+                        <h3>Personalizar tu espacio</h3>
+
+                        <p>
+                            Organiza tus recuerdos a tu manera.
+                            Puedes imaginar un mapa lleno de fotografías,
+                            notas, lugares favoritos y experiencias
+                            que quieras conservar.
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- MAPA PERSONALIZADO -->
+
+        <section class="seccion mapa-seccion">
+
+            <div class="titulo-seccion">
+
+                <span class="etiqueta">Cada lugar tiene una historia</span>
+
+                <h2>Tu mapa, tu manera de recordar</h2>
+
+                <p>
+                    Un mismo lugar puede significar algo diferente
+                    para cada persona. Por eso, cada usuario tendrá
+                    su propio espacio para organizar sus experiencias.
+                </p>
+
+            </div>
+
+            <div class="mapa-contenido">
+
+                <div class="mapa-texto">
+
+                    <h3>Mucho más que puntos en un mapa</h3>
+
+                    <p>
+                        Imagina abrir tu mapa y encontrar los lugares
+                        que forman parte de tu historia. Cada punto
+                        puede representar una salida, una aventura,
+                        una persona especial o un recuerdo que quieras
+                        conservar.
+                    </p>
+
+                    <p>
+                        Puedes comenzar con unos cuantos lugares
+                        y agregar más conforme vivas nuevas experiencias.
+                        Así, tu mapa se convierte en una colección
+                        de momentos que puedes recorrer una y otra vez.
+                    </p>
+
+                    <ul class="lista-mapa">
+                        <li>Organiza los lugares que son importantes para ti.</li>
+                        <li>Relaciona tus destinos con tus experiencias.</li>
+                        <li>Conserva recuerdos de los lugares que visitas.</li>
+                        <li>Construye un mapa que crezca contigo.</li>
+                    </ul>
+
+                </div>
+
+                <!-- MAPA ILUSTRADO INCLUIDO EN EL HTML -->
+
+                <div class="mapa-ilustracion">
+
+                    <svg
+                        viewBox="0 0 600 500"
+                        xmlns="http://www.w3.org/2000/svg"
+                        role="img"
+                        aria-label="Ilustración decorativa de un mapa con caminos y lugares especiales"
+                    >
+
+                        <rect
+                            width="600"
+                            height="500"
+                            rx="20"
+                            fill="#e5ecdf"
+                        />
+
+                        <!-- Zonas del mapa -->
+
+                        <path
+                            d="M0 80 Q100 40 180 110 T360 100 T600 70 V0 H0Z"
+                            fill="#d4e0cf"
+                        />
+
+                        <path
+                            d="M0 360 Q120 300 240 370 T460 350 T600 390 V500 H0Z"
+                            fill="#d4e0cf"
+                        />
+
+                        <!-- Caminos -->
+
+                        <path
+                            d="M-20 180 C100 160 100 270 210 250 S340 130 440 200 S520 300 620 250"
+                            fill="none"
+                            stroke="#fffdf5"
+                            stroke-width="30"
+                            stroke-linecap="round"
+                        />
+
+                        <path
+                            d="M200 -20 C240 100 340 120 320 240 S250 370 350 520"
+                            fill="none"
+                            stroke="#fffdf5"
+                            stroke-width="24"
+                            stroke-linecap="round"
+                        />
+
+                        <path
+                            d="M-20 180 C100 160 100 270 210 250 S340 130 440 200 S520 300 620 250"
+                            fill="none"
+                            stroke="#c5d3bd"
+                            stroke-width="2"
+                            stroke-dasharray="8 8"
+                        />
+
+                        <!-- Pequeños detalles -->
+
+                        <g fill="#b3c6ae">
+
+                            <circle cx="70" cy="90" r="24"/>
+                            <circle cx="95" cy="75" r="30"/>
+                            <circle cx="120" cy="95" r="22"/>
+
+                            <circle cx="480" cy="390" r="26"/>
+                            <circle cx="510" cy="370" r="30"/>
+                            <circle cx="535" cy="400" r="22"/>
+
+                        </g>
+
+                        <!-- Ruta -->
+
+                        <path
+                            d="M110 330 C160 280 180 180 270 190 S390 310 470 120"
+                            fill="none"
+                            stroke="#829c86"
+                            stroke-width="5"
+                            stroke-linecap="round"
+                            stroke-dasharray="10 10"
+                        />
+
+                        <!-- Marcadores -->
+
+                        <g transform="translate(110 330)">
+
+                            <path
+                                d="M0 -32 C-18 -32 -30 -18 -30 0 C-30 22 0 48 0 48 C0 48 30 22 30 0 C30 -18 18 -32 0 -32Z"
+                                fill="#537c69"
+                            />
+
+                            <circle
+                                cx="0"
+                                cy="0"
+                                r="10"
+                                fill="#fffdf5"
+                            />
+
+                        </g>
+
+                        <g transform="translate(270 190)">
+
+                            <path
+                                d="M0 -32 C-18 -32 -30 -18 -30 0 C-30 22 0 48 0 48 C0 48 30 22 30 0 C30 -18 18 -32 0 -32Z"
+                                fill="#b18c70"
+                            />
+
+                            <circle
+                                cx="0"
+                                cy="0"
+                                r="10"
+                                fill="#fffdf5"
+                            />
+
+                        </g>
+
+                        <g transform="translate(470 120)">
+
+                            <path
+                                d="M0 -32 C-18 -32 -30 -18 -30 0 C-30 22 0 48 0 48 C0 48 30 22 30 0 C30 -18 18 -32 0 -32Z"
+                                fill="#537c69"
+                            />
+
+                            <circle
+                                cx="0"
+                                cy="0"
+                                r="10"
+                                fill="#fffdf5"
+                            />
+
+                        </g>
+
+                        <!-- Etiquetas -->
+
+                        <g font-family="Georgia" font-size="16" fill="#405b50">
+
+                            <text x="60" y="400">
+                                Mi primer recuerdo
+                            </text>
+
+                            <text x="305" y="155">
+                                Un lugar especial
+                            </text>
+
+                            <text x="390" y="80">
+                                Mi próximo destino
+                            </text>
+
+                        </g>
+
+                        <!-- Estrellitas -->
+
+                        <g fill="#b18c70" font-size="25">
+
+                            <text x="180" y="100">✧</text>
+                            <text x="400" y="350">✧</text>
+                            <text x="520" y="180">✧</text>
+
+                        </g>
+
+                    </svg>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CUENTAS PERSONALES -->
+
+        <section class="seccion cuentas">
+
+            <div class="cuentas-contenido">
+
+                <span class="etiqueta">Tu espacio personal</span>
+
+                <h2>Una cuenta para tu propia historia</h2>
+
+                <p>
+                    Cada persona podrá crear su cuenta para tener
+                    un espacio individual. La idea es que puedas
+                    regresar a tu mapa cuando quieras y continuar
+                    agregando nuevos recuerdos.
+                </p>
+
+                <p>
+                    Al iniciar sesión, podrás acceder a tu propio
+                    espacio y mantener tus experiencias organizadas,
+                    sin mezclarlas con las de otras personas.
+                </p>
+
+                <div class="cuentas-nota">
+
+                    <h3>¿Por qué crear una cuenta?</h3>
+
+                    <p>
+                        Una cuenta permite identificar tu espacio
+                        personal y asociar tus datos con él.
+                        Así, cuando terminemos de conectar el registro
+                        y la base de datos, podrás guardar tus recuerdos
+                        y consultar tu mapa desde tu sesión.
+                    </p>
+
+                </div>
+
+                <a href="login.html" class="boton-principal">
+                    Crear mi cuenta →
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- INVITACIÓN FINAL -->
+
+        <section class="final">
+
+            <span class="etiqueta">
+                ✧ Un viaje que también puedes guardar ✧
+            </span>
+
+            <h2>Tu próxima historia comienza aquí.</h2>
+
+            <p>
+                Cada experiencia tiene algo que contar.
+                Comienza a construir tu propio mapa de recuerdos
+                y guarda los momentos que quieras conservar.
+            </p>
+
+            <a href="login.html" class="boton-principal">
+                Comenzar mi viaje →
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer>
+
+        <p>
+            Antes de que termine el viaje ·
+            Un lugar para tus recuerdos ♡
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // Desplazamiento suave entre secciones
+
+        document.querySelectorAll('a[href^="#"]').forEach(function (enlace) {
+
+            enlace.addEventListener("click", function (evento) {
+
+                const destino = document.querySelector(
+                    enlace.getAttribute("href")
+                );
+
+                if (destino) {
+                    evento.preventDefault();
+
+                    destino.scrollIntoView({
+                        behavior: "smooth"
+                    });
+                }
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>

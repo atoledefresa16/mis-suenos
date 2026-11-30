@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar | Antes de que termine el viaje</title>
+  <link rel="stylesheet" href="estilos.css">
+  <meta name="theme-color" content="#f5dce5">
+</head>
+<body>
+  <main class="auth-container">
+    <a class="auth-volver" href="index.html">← Volver al inicio</a>
+
+    <section class="auth-card">
+      <p class="auth-etiqueta">ANTES DE QUE TERMINE EL VIAJE</p>
+      <h1 id="titulo-formulario">Qué bonito tenerte aquí</h1>
+      <p id="descripcion-formulario">Inicia sesión para continuar tu viaje.</p>
+      <form id="formulario-auth">
+        <div id="campo-nombre" class="campo-auth" hidden>
+          <label for="nombre">¿Cómo te llamas?</label>
+          <input id="nombre" name="nombre" type="text" autocomplete="name"
+                 placeholder="Tu nombre">
+        </div>
+
+        <div class="campo-auth">
+          <label for="correo">Correo electrónico</label>
+          <input id="correo" name="correo" type="email" autocomplete="email"
+                 placeholder="tucorreo@ejemplo.com" required>
+        </div>
+
+        <div class="campo-auth">
+          <label for="contrasena">Contraseña</label>
+          <input id="contrasena" name="contrasena" type="password"
+                 autocomplete="current-password" placeholder="Tu contraseña"
+                 minlength="6" required>
+        </div>
+
+        <button id="boton-enviar" class="auth-boton" type="submit">
+          Iniciar sesión
+        </button>
+        <p id="mensaje-auth" class="auth-mensaje" aria-live="polite"></p>
+      </form>
+
+      <p class="auth-cambio">
+        <span id="texto-cambio">¿Aún no tienes cuenta?</span>
+        <button id="boton-cambio" class="auth-enlace" type="button">
+          Crear cuenta
+        </button>
+      </p>
+    </section>
+  </main>
+
+  <script src="login.js"></script>
+</body>
+</html>

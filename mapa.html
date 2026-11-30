@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mi mapa de sueños | Antes de que termine el viaje</title>
+
+    <link rel="stylesheet" href="estilos.css">
+<style>
+  .map-art {
+    background-image: url("mapa.jpg") !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    min-height: 380px !important;
+  }
+  .map-art svg {
+    display: none !important;
+  }
+</style>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="map-page">
+
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">✦</span>
+            Antes de que termine el viaje
+        </a>
+
+        <span id="nombreUsuario" style="font-weight:700;"></span>
+        <a href="index.html" class="nav-button" id="botonSalir">Salir</a>
+    </header>
+
+    <main class="map-container">
+
+        <section class="map-heading">
+            <div>
+                <span class="eyebrow">TU PROPIA AVENTURA</span>
+                <h1>Mi mapa de <span>sueños.</span></h1>
+                <p id="saludoUsuario">Cada sueño es un lugar al que todavía puedes llegar.</p>
+            </div>
+
+            <button class="main-button" id="openDreamForm">
+                + Agregar sueño
+            </button>
+        </section>
+
+        <section class="dream-stats">
+            <article class="stat-card">
+                <span>✧</span>
+                <div>
+                    <strong id="totalDreams">0</strong>
+                    <p>Todos mis sueños</p>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <span>♡</span>
+                <div>
+                    <strong id="completedDreams">0</strong>
+                    <p>Sueños cumplidos</p>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <span>✈</span>
+                <div>
+                    <strong id="pendingDreams">0</strong>
+                    <p>Por cumplir</p>
+                </div>
+            </article>
+        </section>
+
+        <section class="dream-map-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Mi mundo por descubrir</h2>
+                    <p>Un mapa lleno de lugares y experiencias que te esperan.</p>
+                </div>
+
+                <div class="map-legend">
+                    <span><i class="green-dot"></i> Cumplido</span>
+                    <span><i class="yellow-dot"></i> Pendiente</span>
+                    <span><i class="blue-dot"></i> En proceso</span>
+                </div>
+            </div>
+
+            <div class="dream-map" id="dreamMap">
+
+                <div class="map-decoration map-cloud">☁</div>
+                <div class="map-decoration map-star">✦</div>
+
+                <div class="map-land land-one"></div>
+                <div class="map-land land-two"></div>
+                <div class="map-land land-three"></div>
+                <div class="map-land land-four"></div>
+
+                <div class="map-empty" id="mapEmpty">
+                    <span>✧</span>
+                    <p>Tu próxima aventura<br>comienza aquí.</p>
+                    <button class="map-add-button" id="mapAddButton">
+                        Agregar mi primer sueño
+                    </button>
+                </div>
+
+                <div class="map-pins" id="mapPins"></div>
+
+                <div class="map-label map-label-one">Mis próximos destinos</div>
+                <div class="map-label map-label-two">Un mundo de posibilidades</div>
+
+            </div>
+        </section>
+
+        <section class="dream-list-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Mi lista de sueños</h2>
+                    <p>Todo lo que quiero vivir, conocer y recordar.</p>
+                </div>
+
+                <select id="dreamFilter" class="dream-filter">
+                    <option value="all">Todos los sueños</option>
+                    <option value="pending">Pendientes</option>
+                    <option value="progress">En proceso</option>
+                    <option value="completed">Cumplidos</option>
+                </select>
+            </div>
+
+            <div class="dream-grid" id="dreamGrid"></div>
+
+            <div class="empty-list" id="emptyList">
+                <span>♡</span>
+                <h3>Tu historia está por comenzar</h3>
+                <p>Agrega tu primer sueño y empieza a construir tu mapa.</p>
+            </div>
+
+        </section>
+
+        <section class="memory-section">
+            <div>
+                <span class="eyebrow">UN LUGAR PARA TUS RECUERDOS</span>
+                <h2>Lo que ya viviste<br>también es parte del viaje.</h2>
+                <p>
+                    Cuando cumplas un sueño, podrás guardar una fotografía,
+                    la fecha y una pequeña historia de esa experiencia.
+                </p>
+            </div>
+
+            <div class="memory-decoration">
+                <span>♡</span>
+                <p>Los recuerdos<br>también son destinos.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Hecho con amor por yaya. ♡
+        </p>
+    </footer>
+
+    <div class="modal" id="dreamModal">
+
+        <div class="modal-card">
+
+            <button class="modal-close" id="closeDreamForm" aria-label="Cerrar">
+                ×
+            </button>
+
+            <span class="eyebrow">UN NUEVO DESTINO</span>
+            <h2>Agrega un sueño</h2>
+            <p>Escribe algo que te gustaría vivir o conocer.</p>
+
+            <form id="dreamForm">
+
+                <label for="dreamTitle">Nombre de tu sueño</label>
+                <input
+                    type="text"
+                    id="dreamTitle"
+                    placeholder="Ej. Conocer París"
+                    maxlength="100"
+                    required
+                >
+
+                <label for="dreamPlace">Lugar o destino</label>
+                <input
+                    type="text"
+                    id="dreamPlace"
+                    placeholder="Ej. París, Francia"
+                    maxlength="100"
+                >
+
+                <label for="dreamCategory">Categoría</label>
+                <select id="dreamCategory">
+                    <option value="Lugares por conocer">✈️ Lugares por conocer</option>
+                    <option value="Experiencias">💗 Experiencias</option>
+                    <option value="Aventuras">🌿 Aventuras</option>
+                    <option value="Metas personales">⭐ Metas personales</option>
+                </select>
+
+                <label for="dreamDate">Fecha en la que quiero cumplirlo</label>
+                <input type="date" id="dreamDate">
+
+                <label for="dreamDescription">Descripción</label>
+                <textarea
+                    id="dreamDescription"
+                    placeholder="¿Por qué es importante para ti?"
+                    rows="3"
+                    maxlength="500"
+                ></textarea>
+
+                <button type="submit" class="main-button modal-submit">
+                    Guardar mi sueño ✦
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <audio id="backgroundMusic" loop>
+        <source src="backgroundMusic.mp3" type="audio/mp3">
+    </audio>
+
+    <script>
+      // 1. Si no inició sesión, no lo deja entrar al mapa
+      const usuarioGuardado = localStorage.getItem("usuario");
+      if (!usuarioGuardado) {
+        window.location.href = "login.html";
+      } else {
+        const usuario = JSON.parse(usuarioGuardado);
+        // 2. Saluda con su nombre
+        document.getElementById("nombreUsuario").textContent = "Hola, " + usuario.nombre + " ✦";
+        document.getElementById("saludoUsuario").textContent = "Hola " + usuario.nombre + ", cada sueño es un lugar al que todavía puedes llegar.";
+      }
+
+      // 3. Al salir, borra la sesión
+      document.getElementById("botonSalir").addEventListener("click", () => {
+        localStorage.removeItem("usuario");
+      });
+    </script>
+
+    <script src="mapa.js"></script>
+
+</body>
+</html>

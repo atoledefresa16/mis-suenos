@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mi espacio | Antes de que termine el viaje</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+</head>
+
+<body>
+
+<header class="barra">
+    <a href="index.html" class="logo">Antes de que termine el viaje ♡</a>
+
+    <nav>
+        <a href="#mi-mapa">Mi mapa</a>
+        <a href="#recuerdos">Mis recuerdos</a>
+        <button id="cerrar-sesion" class="salir">Cerrar sesión</button>
+    </nav>
+</header>
+
+<main class="contenedor">
+
+    <section class="bienvenida">
+        <div class="avatar">♡</div>
+
+        <div>
+            <p class="etiqueta">TU ESPACIO PERSONAL</p>
+            <h1>Hola, <span id="nombre-usuario">viajero</span>.</h1>
+            <p>Este pequeño rincón guarda los lugares y momentos que forman parte de tu historia.</p>
+        </div>
+    </section>
+
+    <section class="panel" id="mi-mapa">
+        <div class="encabezado-seccion">
+            <div>
+                <p class="etiqueta">LUGARES ESPECIALES</p>
+                <h2>Mi mapa de recuerdos</h2>
+                <p>Haz clic en el mapa para seleccionar un lugar y guardarlo.</p>
+            </div>
+        </div>
+
+        <div id="mapa"></div>
+
+        <form id="formulario-lugar" class="formulario">
+            <h3>Agregar un lugar</h3>
+
+            <label for="lugar-nombre">Nombre del lugar</label>
+            <input id="lugar-nombre" type="text" placeholder="Ej. Mi lugar favorito" required>
+
+            <label for="lugar-descripcion">¿Qué significa para ti?</label>
+            <textarea id="lugar-descripcion" placeholder="Escribe algo sobre este lugar..."></textarea>
+
+            <p id="coordenadas">Selecciona un punto en el mapa.</p>
+<label for="lugar-foto">Foto del lugar</label>
+<input id="lugar-foto" type="file" accept="image/*">
+<img id="vista-foto" style="width:100%; border-radius:12px; display:none; margin-top:8px;">
+
+<label for="lugar-frase">Frase bonita para este lugar</label>
+<input id="lugar-frase" type="text" placeholder="Aquí quiero ver el atardecer contigo ♡">
+
+<label for="lugar-fecha">¿Cuándo quieres ir?</label>
+<input id="lugar-fecha" type="date">
+            <button type="submit">Guardar lugar ♡</button>
+            <p id="mensaje-lugar" class="mensaje"></p>
+        </form>
+
+        <div class="lista-contenido">
+            <h3>Mis lugares guardados</h3>
+            <div id="lista-lugares" class="rejilla"></div>
+        </div>
+    </section>
+
+    <section class="panel" id="recuerdos">
+        <p class="etiqueta">PEQUEÑOS TESOROS</p>
+        <h2>Mis fotografías y recuerdos</h2>
+        <p>Guarda una fotografía y escribe por qué quieres conservar ese momento.</p>
+
+        <form id="formulario-recuerdo" class="formulario" enctype="multipart/form-data">
+            <label for="recuerdo-titulo">Título de tu recuerdo</label>
+            <input id="recuerdo-titulo" type="text" placeholder="Un día inolvidable" required>
+
+            <label for="recuerdo-texto">Tu historia</label>
+            <textarea id="recuerdo-texto" placeholder="¿Qué pasó ese día?"></textarea>
+
+            <label for="recuerdo-imagen">Elige una fotografía</label>
+            <input id="recuerdo-imagen" type="file" accept="image/*">
+
+            <button type="submit">Guardar recuerdo ♡</button>
+            <p id="mensaje-recuerdo" class="mensaje"></p>
+        </form>
+
+        <div id="lista-recuerdos" class="galeria"></div>
+    </section>
+
+</main>
+
+<footer>
+    Antes de que termine el viaje · Cada recuerdo cuenta ♡
+    echo con amor por yaya
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="dashboard.js"></script>
+
+</body>
+</html>
