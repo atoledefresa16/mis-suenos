@@ -57,7 +57,7 @@ formulario.addEventListener("submit", async (evento) => {
 
   try {
     // Si es registro va a /registro, si es login va a /login
-    const url = modoRegistro ? "/api/registro" : "/api/login";
+    const url = modoRegistro ? "/registro" : "/login";
 
     const datosAEnviar = modoRegistro
       ? { nombre: nombre.value.trim(), correo, contrasena }
